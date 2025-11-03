@@ -1,0 +1,43 @@
+import time
+import random
+
+def read_temperature_sensor(i):
+    """
+    Simulates reading a temperature sensor.
+    In a real application, this would involve a library call 
+    to read data from a hardware port (e.g., serial, I2C, SPI).
+    """
+    # Simulate a time-dependent, slightly noisy temperature value
+    base_temp = 25.0 + 5.0 * (i % 60) / 60.0 # Cycles from 25 to 30 over 60 steps
+    noise = random.uniform(-0.5, 0.5)
+    return round(base_temp + noise, 2)
+
+def gather_data(num_samples=10):
+    """Gathers simulated sensor data over a period."""
+    timestamps = []
+    temperatures = []
+    
+    print("--- Starting Data Collection ---")
+    for i in range(num_samples):
+        temp = read_temperature_sensor(i)
+        current_time = time.strftime("%H:%M:%S")
+        
+        timestamps.append(current_time)
+        temperatures.append(temp)
+        
+        print(f"[{current_time}] Temperature: {temp}°C")
+        time.sleep(0.5) # Wait half a second before next reading (simulating sampling rate)
+
+    print("--- Data Collection Complete ---")
+    return timestamps, temperatures
+
+if __name__ == '__main__':
+    # Gather 20 samples of data
+    times, temps = gather_data(num_samples=20)
+    
+    # Save the data (optional, but good practice for visualization)
+    with open('sensor_data.csv', 'w') as f:
+        f.write("Timestamp,Temperature(C)\n")
+        for t, temp in zip(times, temps):
+            f.write(f"{t},{temp}\n")
+            
